@@ -1,23 +1,25 @@
-class DayOne
+namespace AdventOfCode;
+
+public class DayOneRunner : IDayRunner
 {
-    enum Thing
+    public enum Thing
     {
         ContraptionsGizmosApparatuses,
         ThingamabobsThingamajigsScrews,
     }
 
-    public static RunResult Run(FileInfo file)
+    public RunnerResult Run(string rawInput)
     {
-        var result = new RunResult{};
+        var result = new RunnerResult{};
 
-        var input = ParseInput(file);
-        result.DayOneAnswer = Solve(input, Thing.ContraptionsGizmosApparatuses);
-        result.DayTwoAnswer = Solve(input, Thing.ThingamabobsThingamajigsScrews);
+        var input = ParseInput(rawInput);
+        result.PartOneAnswer = Solve(input, Thing.ContraptionsGizmosApparatuses);
+        result.PartTwoAnswer = Solve(input, Thing.ThingamabobsThingamajigsScrews);
 
         return result;
     }
 
-    static int Solve(List<int> input, Thing thing)
+    public static int Solve(List<int> input, Thing thing)
     {
         var containerIds = new Dictionary<int, int>();
 
@@ -43,10 +45,11 @@ class DayOne
         return orderedContainerIds.Take(3).Select(id => id.Key).Aggregate(1, (acc, n) => acc * n);
     }
 
-    static List<int> ParseInput(FileInfo file)
+    public static List<int> ParseInput(string input)
     {
+        
         List<int> result = [];
-        foreach (string line in File.ReadLines(file.FullName))
+        foreach (var line in input.EnumerateLines())
         {
             if (int.TryParse(line, out int parseResult))
             {
